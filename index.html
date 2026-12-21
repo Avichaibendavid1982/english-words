@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מילים באנגלית</title>
+<meta name="claude:search" content="אפליקציית לימוד מילים באנגלית לילדים לפי דפי עבודה: מטבח, מאכלים ומשקאות. כל מילה מוקראת בקול, מאויתת אות-אות ומפורקת לצלילים עם קריאה בעברית. משחקים: שומעים ובוחרים תמונה, רואים וקוראים, מילים מבולבלות ומיון O או OO. Kids English vocabulary flashcards and word games with text to speech.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#18202e);--ink:light-dark(#1d2430,#f3f1ea);--soft:light-dark(#5d6573,#b8bfcc);--sun:#ffcf3d;--tom:#e8432f;--teal:#1d7f8c;--card:light-dark(#ffffff,#222c3d);--line:light-dark(#ece5cf,#334055);--ok:#2f9e5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(18px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1100px;margin:auto}
+header{background:var(--sun);color:#1d2430;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px)!important;padding-bottom:0!important}
+h1{font:800 clamp(32px,6vw,48px)/1.05 Rubik,sans-serif;margin:0 0 6px}
+header p{margin:0 0 16px;font-size:16px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
+nav button{flex:none;border:0;background:#ffffff88;color:#1d2430;font:600 16px Rubik,sans-serif;padding:12px 16px;border-radius:14px 14px 0 0;min-height:48px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.en{font-family:Andika,"Comic Sans MS",sans-serif;direction:ltr;unicode-bidi:isolate}
+button{font-family:inherit}
+.btn{border:0;border-radius:999px;padding:12px 20px;min-height:48px;font:600 17px Rubik,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.red{background:var(--tom)}
+.btn svg{width:22px;height:22px;fill:currentColor}
+button:focus-visible{outline:3px solid var(--tom);outline-offset:2px}
+.pic{background:#fff;border-radius:20px;display:grid;place-items:center;aspect-ratio:1}
+.pic svg{width:82%;height:82%}
+/* learn */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(16px,4vw,40px);align-items:center}
+.hero .pic{box-shadow:0 10px 0 var(--line)}
+.big{font-size:clamp(52px,11vw,92px);font-weight:700;line-height:1;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:2px}
+.big span{border-radius:10px;padding:0 2px;transition:background .15s}
+.big span.on{background:var(--sun);color:#1d2430}
+.big span.o{color:var(--tom)}
+.mean{font-size:24px;font-weight:800;margin:0 0 10px}
+.chunks{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px;direction:ltr;justify-content:flex-end}
+.chunks b{font:700 26px Andika,sans-serif;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);border-radius:12px;padding:4px 12px;cursor:pointer}
+.chunks b.v{color:var(--tom)}
+.chunks i{width:10px}
+.say{color:var(--soft);margin:4px 0 12px}
+.say strong{color:var(--ink);font-size:22px}
+.tip{background:var(--card);border-inline-start:5px solid var(--teal);padding:10px 14px;border-radius:10px;margin:0 0 16px;font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chips button{border:0;border-radius:999px;padding:10px 16px;min-height:44px;font:600 16px Rubik;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.tile{border:0;background:var(--card);color:var(--ink);border-radius:18px;padding:8px 8px 10px;cursor:pointer;box-shadow:inset 0 0 0 2px var(--line);text-align:center}
+.tile[aria-current=true]{box-shadow:inset 0 0 0 4px var(--tom)}
+.tile .pic{border-radius:12px}
+.tile div.en{font-size:21px;font-weight:700;margin-top:4px}
+.tile small{color:var(--soft);font-size:14px}
+h2{font:800 26px/1.15 Rubik;margin:0 0 4px}
+.sub{color:var(--soft);margin:0 0 14px}
+/* games */
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.stars{font-weight:800;font-size:20px;color:var(--tom)}
+.prog{flex:1 1 160px;height:12px;background:var(--line);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:560px}
+.opt{border:0;background:#fff;border-radius:20px;padding:6px;cursor:pointer;box-shadow:inset 0 0 0 3px var(--line)}
+.opt.w{box-shadow:inset 0 0 0 5px var(--tom);animation:sh .35s}
+.opt.r{box-shadow:inset 0 0 0 6px var(--ok)}
+.wopt{background:var(--card);color:var(--ink);font:700 30px Andika,sans-serif;min-height:80px;direction:ltr}
+.qpic{max-width:280px;margin-bottom:16px;box-shadow:0 8px 0 var(--line)}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.msg{font-size:22px;font-weight:800;min-height:34px;margin:12px 0}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--tom)}
+.sc{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;align-items:start}
+.slots,.tiles{display:flex;gap:8px;flex-wrap:wrap;direction:ltr;margin:10px 0}
+.slot,.lt{width:54px;height:62px;border-radius:12px;font:700 32px Andika,sans-serif;display:grid;place-items:center;border:0}
+.slot{background:var(--card);box-shadow:inset 0 -4px 0 var(--line),inset 0 0 0 2px var(--line);color:var(--ink);cursor:pointer}
+.lt{background:var(--sun);color:#1d2430;cursor:pointer;box-shadow:0 4px 0 #d9a300}
+.lt[disabled]{opacity:.2;cursor:default}
+.slots.w{animation:sh .35s}
+.slots.r .slot{background:var(--ok);color:#fff}
+.sortw{font:700 clamp(48px,10vw,76px)/1 Andika,sans-serif;margin:8px 0 18px;direction:ltr;text-align:right}
+.bins{display:grid;grid-template-columns:repeat(2,minmax(0,180px));gap:14px}
+.bins button{border:0;border-radius:20px;min-height:110px;font:700 44px Andika,sans-serif;color:#fff;cursor:pointer}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px;max-width:560px}
+.lists div{background:var(--card);border-radius:14px;padding:10px 14px;box-shadow:inset 0 0 0 2px var(--line);direction:ltr;text-align:left;font:700 20px Andika;min-height:60px}
+.lists h3{margin:0 0 4px;font:800 16px Rubik;color:var(--soft)}
+.done{background:var(--card);border-radius:20px;padding:24px;text-align:center;max-width:520px;box-shadow:inset 0 0 0 3px var(--sun)}
+.done b{font-size:44px;color:var(--tom);display:block}
+.note{color:var(--soft);font-size:14px;margin-top:22px}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.hero .pic{max-width:260px;margin:auto}.sc{grid-template-columns:1fr}.sc .pic{max-width:180px}.slot,.lt{width:46px;height:54px;font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="in">
+<h1>מילים באנגלית</h1>
+<p>מהמטבח · מאכלים · משקאות — לוחצים, שומעים, קוראים ומשחקים</p>
+<nav id="nav" role="tablist">
+<button data-t="learn" aria-selected="true">לומדים</button>
+<button data-t="listen" aria-selected="false">שומעים ובוחרים</button>
+<button data-t="read" aria-selected="false">רואים וקוראים</button>
+<button data-t="scr" aria-selected="false">מילים מבולבלות</button>
+<button data-t="sort" aria-selected="false">O או OO</button>
+</nav>
+</div></header>
+
+<main class="band"><div class="in" id="app"></div></main>
+
+<script>
+{
+const SPK='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const P={
+pot:'<ellipse cx="50" cy="86" rx="38" ry="5" fill="#0001"/><rect x="18" y="42" width="64" height="42" rx="10" fill="#6b7a89"/><rect x="18" y="42" width="64" height="9" fill="#56636f"/><path d="M18 44H8v9h10zM82 44h10v9H82z" fill="#56636f"/><path d="M14 43q36-22 72 0z" fill="#8a99a8"/><circle cx="50" cy="29" r="6" fill="#e8432f"/><path d="M26 56v20" stroke="#8a99a8" stroke-width="4" stroke-linecap="round"/>',
+fork:'<g transform="rotate(35 50 50)"><rect x="46" y="46" width="8" height="50" rx="4" fill="#8f9ba7"/><path d="M33 6h4v26h4V6h4v26h4V6h4v26h4V6h4v28q0 14-17 14T33 34z" fill="#b8c2cc"/></g>',
+spoon:'<g transform="rotate(35 50 50)"><rect x="46" y="44" width="8" height="52" rx="4" fill="#8f9ba7"/><ellipse cx="50" cy="26" rx="17" ry="23" fill="#b8c2cc"/><ellipse cx="45" cy="21" rx="6" ry="11" fill="#e6ebf0"/></g>',
+bowl:'<circle cx="34" cy="42" r="10" fill="#5bb04a"/><circle cx="52" cy="38" r="12" fill="#7ccc5c"/><circle cx="68" cy="43" r="9" fill="#e8432f"/><circle cx="44" cy="45" r="6" fill="#f2b705"/><path d="M8 46h84q-4 38-42 40Q12 84 8 46z" fill="#1d7f8c"/><path d="M8 46h84" stroke="#156570" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="88" rx="16" ry="4" fill="#156570"/>',
+cook:'<path d="M22 99q0-30 28-30t28 30z" fill="#fff" stroke="#c8ccd2" stroke-width="2"/><circle cx="44" cy="80" r="2" fill="#9aa"/><circle cx="56" cy="80" r="2" fill="#9aa"/><circle cx="44" cy="90" r="2" fill="#9aa"/><circle cx="56" cy="90" r="2" fill="#9aa"/><circle cx="50" cy="52" r="15" fill="#f2c29b"/><circle cx="45" cy="50" r="1.8" fill="#333"/><circle cx="55" cy="50" r="1.8" fill="#333"/><path d="M44 57q6 5 12 0" stroke="#a0522d" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M32 32a10 10 0 0 1 8-17a12 12 0 0 1 20 0a10 10 0 0 1 8 17v8H32z" fill="#fff" stroke="#c8ccd2" stroke-width="2"/>',
+food:'<circle cx="32" cy="36" r="17" fill="#e8432f"/><path d="M32 19q4-8 10-8" stroke="#5a3" stroke-width="3" fill="none"/><path d="M54 22q30 4 34 34q-10-22-34-24z" fill="#ffd23f" stroke="#d9a300" stroke-width="2"/><path d="M22 62l30 8-28 22z" fill="#f28c28"/><path d="M22 62l-6-6m4 8l-8-2" stroke="#5a3" stroke-width="3"/><g fill="#7b3fa0"><circle cx="66" cy="66" r="7"/><circle cx="78" cy="66" r="7"/><circle cx="72" cy="77" r="7"/><circle cx="60" cy="77" r="7"/><circle cx="66" cy="88" r="7"/></g>',
+hotdog:'<ellipse cx="50" cy="56" rx="44" ry="17" fill="#e0a458"/><rect x="6" y="44" width="88" height="16" rx="8" fill="#b5452f"/><path d="M16 50q6-7 12 0t12 0t12 0t12 0t12 0" stroke="#ffd23f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M8 58q42 22 84 0q-2 20-42 20T8 58z" fill="#cf8a3c"/>',
+corn:'<defs><pattern id="kk" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#e3a500"/><circle cx="3.5" cy="3.5" r="3" fill="#ffd23f"/></pattern></defs><g transform="rotate(-40 50 50)"><ellipse cx="50" cy="44" rx="15" ry="38" fill="url(#kk)"/><path d="M50 96q-30-20-22-52q8 28 22 34zM50 96q30-20 22-52q-8 28-22 34z" fill="#5bb04a"/></g>',
+popcorn:'<g fill="#fff" stroke="#e0c27a" stroke-width="2"><circle cx="30" cy="30" r="10"/><circle cx="46" cy="22" r="11"/><circle cx="62" cy="26" r="10"/><circle cx="72" cy="36" r="9"/><circle cx="38" cy="38" r="9"/><circle cx="56" cy="38" r="10"/></g><path d="M22 38h56l-8 56H30z" fill="#fff" stroke="#e8432f" stroke-width="2"/><path d="M30 38l4 56h8l-2-56zM50 38v56h8l2-56zM68 38l-6 56h6l8-56z" fill="#e8432f"/>',
+cod:'<ellipse cx="50" cy="66" rx="44" ry="14" fill="#dfe5ea"/><ellipse cx="50" cy="64" rx="34" ry="9" fill="#eef2f5"/><path d="M18 56q20-28 52-10l14-12v32l-14-10q-32 18-52 0z" fill="#8fa9b8"/><circle cx="28" cy="51" r="3" fill="#1d2430"/><path d="M42 46q4 8 0 14M52 45q4 9 0 16" stroke="#6d8796" stroke-width="2" fill="none"/><path d="M60 70l8-8m-4 10l8-8" stroke="#5bb04a" stroke-width="3"/>',
+roll:'<ellipse cx="50" cy="84" rx="40" ry="6" fill="#0001"/><path d="M10 72q0-46 40-46t40 46q0 12-40 12T10 72z" fill="#c9823b"/><path d="M14 70q2-38 36-40" stroke="#e0a458" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M32 40l36 30M68 40L32 70" stroke="#f0d2a0" stroke-width="5" stroke-linecap="round"/>',
+orzo:'<defs><pattern id="oz" width="9" height="7" patternUnits="userSpaceOnUse"><rect width="9" height="7" fill="#f3e2b3"/><ellipse cx="4" cy="3" rx="3.6" ry="1.5" fill="#fff6dc" transform="rotate(25 4 3)"/></pattern></defs><ellipse cx="50" cy="52" rx="44" ry="34" fill="#4a6b7a"/><ellipse cx="50" cy="50" rx="36" ry="26" fill="url(#oz)"/><circle cx="40" cy="44" r="3" fill="#5bb04a"/><circle cx="60" cy="56" r="3" fill="#5bb04a"/><circle cx="56" cy="40" r="3" fill="#e8432f"/>',
+cola:'<rect x="56" y="4" width="5" height="40" fill="#e8432f" transform="rotate(14 58 24)"/><path d="M24 22h52l-6 72H30z" fill="#dfe9ef"/><path d="M27 36h46l-5 56H32z" fill="#4a2a1a"/><rect x="34" y="40" width="14" height="14" rx="2" fill="#bfe3ee" opacity=".85"/><rect x="52" y="46" width="13" height="13" rx="2" fill="#bfe3ee" opacity=".85" transform="rotate(12 58 52)"/><path d="M84 18v18m-8-9h16m-14-6l12 12m0-12L78 33" stroke="#5ab4e0" stroke-width="2.5"/>',
+cocoa:'<path d="M34 6q-6 8 0 14t0 14M50 6q-6 8 0 14t0 14M66 6q-6 8 0 14t0 14" stroke="#c8ccd2" stroke-width="3" fill="none"/><path d="M14 44h66v24q0 24-33 24T14 68z" fill="#8b4a2b"/><path d="M80 50q14 0 14 12t-16 12" stroke="#8b4a2b" stroke-width="6" fill="none"/><path d="M12 46q4-12 14-8q6-10 18-4q10-8 20 0q12-4 16 10z" fill="#fff" stroke="#e3d6c6" stroke-width="2"/><g fill="#5a2d16"><rect x="30" y="36" width="3" height="6" transform="rotate(30 31 39)"/><rect x="48" y="33" width="3" height="6"/><rect x="62" y="38" width="3" height="6" transform="rotate(-30 63 41)"/></g>',
+soda:'<path d="M22 14h56l-7 80H29z" fill="#dff1f7" stroke="#a9cbd8" stroke-width="2"/><path d="M25 30h50l-5 62H30z" fill="#c4e6f2"/><g fill="#fff"><circle cx="40" cy="80" r="3"/><circle cx="56" cy="70" r="2.5"/><circle cx="46" cy="58" r="2"/><circle cx="62" cy="50" r="3"/><circle cx="38" cy="44" r="2"/></g><circle cx="62" cy="22" r="15" fill="#7ccc5c"/><circle cx="62" cy="22" r="11" fill="#c8eba0"/><path d="M62 11v22M51 22h22M54 14l16 16M70 14L54 30" stroke="#7ccc5c" stroke-width="1.5"/>',
+porto:'<path d="M18 92h30q4 0 4-6V54q0-10-10-14V20h-6V8h-6v12h-6v20Q14 44 14 54v32q0 6 4 6z" fill="#6b1d2a"/><rect x="26" y="4" width="10" height="8" rx="2" fill="#3a1016"/><path d="M20 58h28v14H20z" fill="#f3e2b3"/><path d="M60 40h30q0 22-15 24q-15-2-15-24z" fill="#e9eef2" stroke="#b8c2cc" stroke-width="2"/><path d="M62 50h26q-2 12-13 13q-11-1-13-13z" fill="#8b1e2f"/><path d="M75 64v24m-10 4h20" stroke="#b8c2cc" stroke-width="3"/>',
+oolong:'<path d="M78 46q16 0 16 14t-18 14" stroke="#9fb9c4" stroke-width="5" fill="none"/><path d="M22 54L6 40" stroke="#9fb9c4" stroke-width="7" stroke-linecap="round"/><ellipse cx="50" cy="60" rx="30" ry="28" fill="#e4f1f5" stroke="#9fb9c4" stroke-width="2"/><path d="M22 66q28 8 56 0q-4 22-28 22T22 66z" fill="#d9a84c" opacity=".85"/><g fill="#4c7a3a"><ellipse cx="40" cy="76" rx="6" ry="3"/><ellipse cx="54" cy="80" rx="7" ry="3"/><ellipse cx="62" cy="74" rx="5" ry="3"/></g><ellipse cx="50" cy="34" rx="18" ry="5" fill="#cfe2ea"/><circle cx="50" cy="27" r="4" fill="#9fb9c4"/>',
+moka:'<path d="M30 52l6-28h30l6 28z" fill="#b8c2cc"/><path d="M36 24l4-10h22l4 10z" fill="#8f9ba7"/><rect x="47" y="8" width="8" height="6" rx="2" fill="#1d2430"/><path d="M66 28q14 2 12 20" stroke="#1d2430" stroke-width="6" fill="none"/><rect x="28" y="52" width="46" height="5" fill="#6b7a89"/><path d="M30 57h42l-5 33H35z" fill="#9aa6b2"/><path d="M38 57l-3 33h6l2-33z" fill="#c9d1d8"/><path d="M6 76h20v10q0 6-10 6T6 86z" fill="#fff" stroke="#b8c2cc" stroke-width="2"/><rect x="8" y="78" width="16" height="5" fill="#4a2a1a"/>'
+};
+const W=[
+// cat: k מטבח, f מאכלים, d משקאות
+{w:'pot',p:'pot',he:'סיר',c:'k',ch:['p','o','t'],r:'פּוֹט',tip:'o אחת נשמעת כמו אוֹ קצרה.',s:'top'},
+{w:'fork',p:'fork',he:'מזלג',c:'k',ch:['f','or','k'],r:'פוֹרְק',tip:'or יחד נשמעים אוֹר.',s:'rfok'},
+{w:'spoon',p:'spoon',he:'כף',c:'k',ch:['s','p','oo','n'],r:'סְפּוּן',tip:'oo – שתי אוֹ ביחד – נשמעות אוּ.',s:'opnso'},
+{w:'bowl',p:'bowl',he:'קערה',c:'k',ch:['b','ow','l'],r:'בּוֹל',tip:'ow כאן נשמע אוֹ – כמו o אחת.',s:'obwl'},
+{w:'cook',p:'cook',he:'טבח',c:'k',ch:['c','oo','k'],r:'קוּק',tip:'c נשמעת כמו k. oo נשמעות אוּ.',s:'oock'},
+{w:'food',p:'food',he:'אוכל',c:'k',ch:['f','oo','d'],r:'פוּד',tip:'oo נשמעות אוּ.',s:'odfo'},
+{w:'hot dog',p:'hotdog',he:'נקניקייה',c:'f',ch:['h','o','t','|','d','o','g'],r:'הוֹט דוֹג',tip:'שתי מילים: hot (חם) + dog.',s:'oth-odg'},
+{w:'corn',p:'corn',he:'תירס',c:'f',ch:['c','or','n'],r:'קוֹרְן',tip:'c נשמעת k, ו-or נשמעים אוֹר.',s:'cnor'},
+{w:'popcorn',p:'popcorn',he:'פופקורן',c:'f',ch:['p','o','p','|','c','or','n'],r:'פּוֹפּקוֹרְן',tip:'pop + corn – שתי מילים קטנות שהתחברו.',s:'copropn'},
+{w:'cod',p:'cod',he:'דג קוד (בקלה)',c:'f',ch:['c','o','d'],r:'קוֹד',tip:'אותן אותיות כמו doc – רק בסדר הפוך.',s:'doc'},
+{w:'roll',p:'roll',he:'לחמנייה',c:'f',ch:['r','o','ll'],r:'רוֹל',tip:'ll – שתי L נשמעות כמו אחת.',s:'llor'},
+{w:'orzo',p:'orzo',he:'פתיתים',c:'f',ch:['or','z','o'],r:'אוֹרְזוֹ',tip:'שתי o – בהתחלה ובסוף.',s:'zoro'},
+{w:'cold cola',p:'cola',he:'קולה קרה',c:'d',ch:['c','o','l','d','|','c','o','l','a'],r:'קוֹלְד קוֹלָה',tip:'cold = קר, cola = קולה.',s:'oacl',sa:'cola'},
+{w:'hot cocoa',p:'cocoa',he:'שוקו חם',c:'d',ch:['h','o','t','|','c','o','c','oa'],r:'הוֹט קוֹקוֹ',tip:'בסוף cocoa יש a שכמעט לא שומעים.',s:'accoo',sa:'cocoa'},
+{w:'soda',p:'soda',he:'סודה',c:'d',ch:['s','o','d','a'],r:'סוֹדָה',tip:'נשמע כמעט כמו בעברית!',s:'daso'},
+{w:'porto',p:'porto',he:'יין פורט',c:'d',ch:['p','or','t','o'],r:'פּוֹרְטוֹ',tip:'שימי לב: porto = יין פורט (הבקבוק והכוס), לא מוקה.',s:'otpor'},
+{w:'oolong',p:'oolong',he:'תה אולונג',c:'d',ch:['oo','l','o','ng'],r:'אוּלוֹנְג',tip:'מתחיל ב-oo (אוּ), ו-ng בסוף נשמע נְג.',s:'olongo'},
+{w:'moka',p:'moka',he:'מוקה',c:'d',ch:['m','o','k','a'],r:'מוֹקָה',tip:'שימי לב: moka = מוקה (הקנקן של הקפה), לא יין.',s:'kmao'}
+];
+const CAT={all:'הכל',k:'מהמטבח',f:'מאכלים',d:'משקאות'};
+const svg=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${P[k]}</svg>`;
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const isOO=x=>x.w.includes('oo');
+
+/* speech */
+let voice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));voice=v.find(v=>/en-US/i.test(v.lang)&&/female|samantha|google us|aria|jenny/i.test(v.name))||v.find(v=>/en-US/i.test(v.lang))||v[0]||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(t,rate,onend){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate||.8;if(onend)u.onend=onend;speechSynthesis.speak(u)}catch(e){onend&&onend()}}
+function sayQ(list,each,done){try{speechSynthesis.cancel()}catch(e){}let i=0;const nx=()=>{if(i>=list.length){done&&done();return}const [t,r]=list[i];each&&each(i);i++;try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=r;u.onend=()=>setTimeout(nx,120);u.onerror=()=>setTimeout(nx,120);speechSynthesis.speak(u)}catch(e){done&&done()}};nx()}
+
+/* stars */
+let stars=0;try{stars=+localStorage.getItem('enstars')||0}catch(e){}
+const addStar=()=>{stars++;try{localStorage.setItem('enstars',stars)}catch(e){}};
+const praise=['כל הכבוד!','מעולה!','יופי!','אלופה!','נכון מאוד!'];
+const pr=()=>praise[Math.random()*praise.length|0];
+
+/* LEARN */
+let sel=2,cat='all';
+function learn(){
+const x=W[sel];
+const letters=[...x.w].map((ch,i)=>ch===' '?'<span>&nbsp;</span>':`<span data-i="${i}" class="${ch==='o'?'o':''}">${ch}</span>`).join('');
+const list=W.map((y,i)=>({y,i})).filter(o=>cat==='all'||o.y.c===cat);
+app.innerHTML=`
+<section class="hero">
+ <div class="pic">${svg(x.p)}</div>
+ <div>
+  <p class="mean">${x.he}</p>
+  <div class="big en" id="big">${letters}</div>
+  <div class="chunks" title="לחצי על חלק כדי לשמוע">${x.ch.map(c=>c==='|'?'<i></i>':`<b class="${/[aeiou]/.test(c)?'v':''}">${c}</b>`).join('')}</div>
+  <p class="say">קוראים: <strong>${x.r}</strong></p>
+  <p class="tip">${x.tip}</p>
+  <div class="row">
+   <button class="btn" id="bSay">${SPK} שמעי את המילה</button>
+   <button class="btn red" id="bSpell">איות אות-אות</button>
+   <button class="btn alt" id="bSlow">לאט</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+   <button class="btn alt" id="bPrev">→ הקודמת</button>
+   <button class="btn alt" id="bNext">הבאה ←</button>
+  </div>
+ </div>
+</section>
+<section style="margin-top:34px">
+ <h2>כל המילים</h2><p class="sub">לחצי על תמונה כדי ללמוד את המילה</p>
+ <div class="chips">${Object.entries(CAT).map(([k,v])=>`<button data-c="${k}" aria-pressed="${k===cat}">${v}</button>`).join('')}</div>
+ <div class="grid">${list.map(({y,i})=>`<button class="tile" data-i="${i}" aria-current="${i===sel}"><div class="pic">${svg(y.p)}</div><div class="en">${y.w}</div><small>${y.he}</small></button>`).join('')}</div>
+</section>`;
+$('#bSay').onclick=()=>say(x.w,.8);
+$('#bSlow').onclick=()=>say(x.w,.45);
+$('#bSpell').onclick=()=>{
+ const spans=[...document.querySelectorAll('#big span[data-i]')];
+ const items=spans.map(s=>[s.textContent.toUpperCase()+'.',.7]);items.push([x.w,.75]);
+ sayQ(items,i=>{spans.forEach(s=>s.classList.remove('on'));if(spans[i])spans[i].classList.add('on');else spans.forEach(s=>s.classList.add('on'))},()=>setTimeout(()=>spans.forEach(s=>s.classList.remove('on')),600));
+};
+document.querySelectorAll('.chunks b').forEach(b=>b.onclick=()=>{const t=b.textContent;say(t.length===1?t.toUpperCase()+'.':t==='oo'?'oo':t,.6)});
+$('#bPrev').onclick=()=>{sel=(sel+W.length-1)%W.length;learn();say(W[sel].w)};
+$('#bNext').onclick=()=>{sel=(sel+1)%W.length;learn();say(W[sel].w)};
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;learn()});
+document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;learn();window.scrollTo({top:0,behavior:'smooth'});say(W[sel].w)});
+}
+
+/* PICK games (listen / read) */
+let G=null;
+function startPick(mode){G={mode,q:shuf(W.map((_,i)=>i)).slice(0,10),n:0,good:0,first:true};pickRound()}
+function bar(){return `<div class="bar"><span class="stars">★ ${stars}</span><div class="prog"><i style="width:${G.n/G.q.length*100}%"></i></div><span>${G.n+1}/${G.q.length}</span></div>`}
+function finish(again){app.innerHTML=`<div class="done"><b>${G.good}/${G.q.length}</b><p style="font-size:22px;font-weight:800;margin:6px 0 16px">${G.good>=8?'אלופה!':G.good>=5?'יפה מאוד!':'ממשיכים להתאמן'}</p><button class="btn" id="again">משחק חדש</button></div>`;say(G.good>=8?'Amazing!':'Good job!',.9);$('#again').onclick=again}
+function pickRound(){
+ if(G.n>=G.q.length)return finish(()=>startPick(G.mode));
+ const t=W[G.q[G.n]];G.first=true;
+ const opts=shuf([t,...shuf(W.filter(x=>x!==t)).slice(0,3)]);
+ const L=G.mode==='listen';
+ app.innerHTML=`<h2>${L?'שומעים ובוחרים':'רואים וקוראים'}</h2><p class="sub">${L?'הקשיבי למילה ולחצי על התמונה הנכונה':'הסתכלי בתמונה ובחרי את המילה הנכונה'}</p>${bar()}
+ ${L?`<button class="btn" id="rep" style="margin-bottom:16px">${SPK} שמעי שוב</button>`:`<div class="pic qpic">${svg(t.p)}</div>`}
+ <div class="opts">${opts.map(o=>`<button class="opt ${L?'':'wopt'}" data-w="${o.w}" aria-label="${o.w}">${L?`<div class="pic">${svg(o.p)}</div>`:o.w}</button>`).join('')}</div>
+ <p class="msg" id="msg"></p>`;
+ if(L){$('#rep').onclick=()=>say(t.w);setTimeout(()=>say(t.w),250)}
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  if(b.dataset.w===t.w){b.classList.add('r');if(G.first){G.good++;addStar()}$('#msg').className='msg ok';$('#msg').textContent=pr()+' '+t.w+' = '+t.he;document.querySelectorAll('.opt').forEach(o=>o.disabled=true);say(t.w,.8,()=>{G.n++;setTimeout(pickRound,500)})}
+  else{G.first=false;b.classList.remove('w');void b.offsetWidth;b.classList.add('w');$('#msg').className='msg no';$('#msg').textContent=L?'לא, זו '+b.dataset.w+'. נסי שוב!':'נסי שוב!';say(b.dataset.w,.8)}
+ });
+}
+
+/* SCRAMBLE */
+let S=null;
+function startScr(){S={q:shuf(W.map((_,i)=>i)),n:0,good:0};G={q:S.q,n:0,good:0};scrRound()}
+function scrRound(){
+ if(S.n>=S.q.length){G.good=S.good;G.n=S.n;return finish(startScr)}
+ const t=W[S.q[S.n]];const ans=(t.sa||t.w).replace(/\s|-/g,'');
+ const letters=shuf([...t.s.replace('-','')]);
+ let built=[],miss=false;
+ G.n=S.n;
+ const draw=()=>{
+ app.innerHTML=`<h2>מילים מבולבלות</h2><p class="sub">סדרי את האותיות. לחיצה על אות שבנית מחזירה אותה.</p>${bar()}
+ <div class="sc"><div class="pic">${svg(t.p)}</div><div>
+ <p class="mean">${t.he}</p><p class="say en" style="direction:ltr;text-align:right">${t.s}</p>
+ <div class="slots" id="slots">${[...ans].map((_,i)=>`<button class="slot" data-s="${i}">${built[i]!=null?letters[built[i]]:''}</button>`).join('')}</div>
+ <div class="tiles">${letters.map((l,i)=>`<button class="lt" data-l="${i}" ${built.includes(i)?'disabled':''}>${l}</button>`).join('')}</div>
+ <div class="row"><button class="btn alt" id="hint">${SPK} רמז: שמעי</button><button class="btn alt" id="skip">דלגי</button></div>
+ <p class="msg" id="msg"></p></div></div>`;
+ document.querySelectorAll('.lt').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;built.push(i);say(letters[i].toUpperCase()+'.',.8);check()});
+ document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{const k=+b.dataset.s;if(built[k]!=null){built.splice(k,1);draw()}});
+ $('#hint').onclick=()=>{miss=true;say(t.w,.7)};
+ $('#skip').onclick=()=>{S.n++;scrRound()};
+ };
+ const check=()=>{draw();if(built.length<ans.length)return;
+  const word=built.map(i=>letters[i]).join('');
+  if(word===ans){$('#slots').classList.add('r');if(!miss){S.good++;addStar()}$('#msg').className='msg ok';$('#msg').textContent=pr()+' '+t.w;document.querySelectorAll('.lt,.slot').forEach(b=>b.disabled=true);say(t.w,.8,()=>{S.n++;setTimeout(scrRound,600)})}
+  else{miss=true;$('#slots').classList.add('w');$('#msg').className='msg no';$('#msg').textContent='עוד לא… נסי שוב';setTimeout(()=>{built=[];draw()},900)}
+ };
+ draw();
+}
+
+/* SORT O / OO */
+let T=null;
+function startSort(){T={q:shuf(W),n:0,o:[],oo:[],good:0};sortRound()}
+function sortRound(){
+ const t=T.q[T.n];
+ const lists=`<div class="lists"><div><h3>O</h3>${T.o.join(', ')}</div><div><h3>OO</h3>${T.oo.join(', ')}</div></div>`;
+ if(!t){app.innerHTML=`<h2>O או OO – סיימת!</h2><p class="sub">${T.good} מתוך ${W.length} נכונות בניסיון ראשון</p>${lists}<p style="margin-top:16px"><button class="btn" id="again">שוב</button></p>`;$('#again').onclick=startSort;return}
+ let first=true;
+ app.innerHTML=`<h2>O או OO?</h2><p class="sub">יש במילה o אחת או oo ביחד (כמו בדף העבודה)?</p>
+ <div class="bar"><span class="stars">★ ${stars}</span><div class="prog"><i style="width:${T.n/W.length*100}%"></i></div><span>${T.n+1}/${W.length}</span></div>
+ <div class="sortw" id="sw">${t.w}</div>
+ <div class="bins"><button style="background:var(--teal)" data-b="o">O</button><button style="background:var(--tom)" data-b="oo">OO</button></div>
+ <p class="msg" id="msg"></p>${lists}`;
+ say(t.w);$('#sw').onclick=()=>say(t.w);
+ document.querySelectorAll('.bins button').forEach(b=>b.onclick=()=>{
+  const right=isOO(t)?'oo':'o';
+  if(b.dataset.b===right){if(first){T.good++;addStar()}T[right].push(t.w);$('#msg').className='msg ok';$('#msg').textContent=pr();document.querySelectorAll('.bins button').forEach(x=>x.disabled=true);setTimeout(()=>{T.n++;sortRound()},800)}
+  else{first=false;$('#msg').className='msg no';$('#msg').textContent=right==='oo'?'הסתכלי טוב – יש כאן oo ביחד':'כאן ה-o לא צמודות זו לזו';}
+ });
+}
+
+/* nav */
+const tabs={learn,listen:()=>startPick('listen'),read:()=>startPick('read'),scr:startScr,sort:startSort};
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('#nav button').forEach(x=>x.setAttribute('aria-selected',x===b));tabs[b.dataset.t]()});
+learn();
+}
+</script>
+</body>
+</html>
