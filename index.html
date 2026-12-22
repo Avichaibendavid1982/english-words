@@ -135,6 +135,10 @@ h2{font:800 26px/1.15 Rubik;margin:0 0 4px}
 .fl{position:absolute;top:0;width:16%;max-width:70px;aspect-ratio:1;border:0;border-radius:14px;background:var(--sun);color:#1d2430;font:700 34px Andika,sans-serif;cursor:pointer;box-shadow:0 4px 0 #d9a300}
 .fl.no{background:var(--tom);color:#fff}
 @media(max-width:640px){.rest{grid-template-columns:1fr}.mem{grid-template-columns:repeat(3,minmax(0,1fr))}.guest{width:80px}}
+.vrate{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;font-weight:600}.vrate input{width:min(100%,260px);accent-color:var(--teal)}
+.vlist{display:grid;gap:8px;max-width:640px}.vrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--card);border-radius:14px;padding:8px 12px;box-shadow:inset 0 0 0 2px var(--line)}.vrow.on{box-shadow:inset 0 0 0 3px var(--teal)}
+.vrow strong{display:block;text-align:right}.vrow small{color:var(--soft)}.vrow .btn{min-height:44px;padding:8px 14px;font-size:15px}
+@media(max-width:520px){.vrow{grid-template-columns:1fr 1fr}.vrow>div{grid-column:1/-1}}
 .note{color:var(--soft);font-size:14px;margin-top:22px}
 @media(max-width:640px){.hero{grid-template-columns:1fr}.hero .pic{max-width:260px;margin:auto}.sc{grid-template-columns:1fr}.sc .pic{max-width:180px}.slot,.lt{width:46px;height:54px;font-size:28px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -220,11 +224,17 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1
 const isOO=x=>x.w.includes('oo');
 
 /* speech */
-let voice=null;
-function pickVoice(){try{const v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));voice=v.find(v=>/en-US/i.test(v.lang)&&/female|samantha|google us|aria|jenny/i.test(v.name))||v.find(v=>/en-US/i.test(v.lang))||v[0]||null}catch(e){}}
+let voice=null,VOICES=[],RM=1;try{RM=+localStorage.getItem('enrate')||1}catch(e){}
+const BADV=/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|espeak|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley/i;
+function vScore(v){let s=0;if(/en[-_]US/i.test(v.lang))s+=30;else if(/en[-_](GB|AU|IE|CA)/i.test(v.lang))s+=20;
+ if(/premium/i.test(v.name))s+=60;if(/enhanced|natural|neural|online/i.test(v.name))s+=50;if(/google/i.test(v.name))s+=35;
+ if(/ava|samantha|aria|jenny|zoe|allison|susan|nicky|emma|michelle/i.test(v.name))s+=15;if(BADV.test(v.name))s-=200;if(/compact/i.test(v.name))s-=20;return s}
+function pickVoice(){try{VOICES=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a));
+ let saved='';try{saved=localStorage.getItem('envoice')||''}catch(e){}
+ voice=VOICES.find(v=>v.voiceURI===saved)||VOICES[0]||null;if(typeof vPanelOpen!=='undefined'&&vPanelOpen)voicePanel()}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-function say(t,rate,onend){const g0=typeof GT==='undefined'?0:GT;const cb=onend;onend=cb&&(()=>{if((typeof GT==='undefined'?0:GT)===g0)cb()});try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate||.8;if(onend)u.onend=onend;speechSynthesis.speak(u)}catch(e){onend&&onend()}}
-function sayQ(list,each,done){try{speechSynthesis.cancel()}catch(e){}let i=0;const nx=()=>{if(i>=list.length){done&&done();return}const [t,r]=list[i];each&&each(i);i++;try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=r;u.onend=()=>setTimeout(nx,120);u.onerror=()=>setTimeout(nx,120);speechSynthesis.speak(u)}catch(e){done&&done()}};nx()}
+function say(t,rate,onend){const g0=typeof GT==='undefined'?0:GT;const cb=onend;onend=cb&&(()=>{if((typeof GT==='undefined'?0:GT)===g0)cb()});try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=Math.min(2,(rate||.8)*RM);if(onend)u.onend=onend;speechSynthesis.speak(u)}catch(e){onend&&onend()}}
+function sayQ(list,each,done){try{speechSynthesis.cancel()}catch(e){}let i=0;const nx=()=>{if(i>=list.length){done&&done();return}const [t,r]=list[i];each&&each(i);i++;try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=Math.min(2,r*RM);u.onend=()=>setTimeout(nx,120);u.onerror=()=>setTimeout(nx,120);speechSynthesis.speak(u)}catch(e){done&&done()}};nx()}
 
 /* stars */
 let stars=0;try{stars=+localStorage.getItem('enstars')||0}catch(e){}
@@ -352,7 +362,7 @@ function sortRound(){
 /* WELCOME */
 let NAME='';try{NAME=localStorage.getItem('enname')||''}catch(e){}
 const nav=$('#nav'),hi=$('#hi');
-function showHi(){if(!NAME){hi.hidden=true;return}hi.hidden=false;hi.innerHTML='<span class="en" style="font-size:22px">Hi, '+NAME.replace(/[<>&]/g,'')+'!</span><button id="chg">החלפת שם</button>';$('#chg').onclick=welcome}
+function showHi(){if(!NAME){hi.hidden=true;return}hi.hidden=false;hi.innerHTML='<span class="en" style="font-size:22px">Hi, '+NAME.replace(/[<>&]/g,'')+'!</span><button id="chg">החלפת שם</button><button id="vset">הגדרות קול</button>';$('#chg').onclick=welcome;$('#vset').onclick=voicePanel}
 function welcome(){
  nav.hidden=true;hi.hidden=true;
  app.innerHTML=`<section class="wel"><h2 class="en">What is your name?</h2><p class="sub">כתבי את השם שלך באותיות באנגלית</p>
@@ -540,6 +550,22 @@ function catcher(){
    F.forEach(f=>{f.y+=f.v*dt;if(f.y>H){f.y=-60;f.ch=pick();f.el.textContent=f.ch}f.el.style.transform=`translateY(${f.y}px)`});RAF=requestAnimationFrame(step)};
   RAF=requestAnimationFrame(step);
  };round();
+}
+
+/* VOICE SETTINGS */
+let vPanelOpen=false;
+function voicePanel(){halt();vPanelOpen=true;
+ const list=VOICES.filter(v=>!BADV.test(v.name));
+ app.innerHTML=`<h2>בחירת קול</h2><p class="sub">לחצי "נסי" כדי לשמוע כל קול, ובחרי את זה שנשמע הכי טבעי. הקולות המומלצים למעלה.</p>
+ <div class="vrate"><label for="vr">מהירות דיבור</label><input type="range" id="vr" min="0.6" max="1.3" step="0.05" value="${RM}"><span id="vrv">${Math.round(RM*100)}%</span></div>
+ ${list.length?`<div class="vlist">${list.map((v,i)=>`<div class="vrow ${voice&&v.voiceURI===voice.voiceURI?'on':''}"><div><strong dir="ltr">${esc(v.name)}</strong><small>${esc(v.lang)}${vScore(v)>=80?' · מומלץ':''}</small></div><button class="btn alt" data-try="${i}">${SPK} נסי</button><button class="btn" data-use="${i}">${voice&&v.voiceURI===voice.voiceURI?'נבחר ✓':'בחרי'}</button></div>`).join('')}</div>`:'<p class="msg no">לא נמצאו קולות באנגלית במכשיר הזה.</p>'}
+ <div class="tip" style="margin-top:18px"><b>רוצים קול טבעי יותר?</b><br>באייפד: הגדרות ← נגישות ← תוכן מדובר ← קולות ← English ← להוריד <bdi dir="ltr">Ava (Premium)</bdi> או <bdi dir="ltr">Samantha (Enhanced)</bdi>.<br>באנדרואיד: הגדרות ← המרת טקסט לדיבור ← מנוע Google ← להתקין נתוני קול באנגלית (ארה"ב).<br>אחרי ההורדה סוגרים ופותחים את האפליקציה, והקול החדש יופיע כאן.</div>
+ <p style="margin-top:16px"><button class="btn" id="vdone">סיימתי ←</button></p>`;
+ const vr=$('#vr');vr.oninput=()=>{RM=+vr.value;$('#vrv').textContent=Math.round(RM*100)+'%';try{localStorage.setItem('enrate',RM)}catch(e){}};
+ vr.onchange=()=>say('Hello '+(NAME||'friend')+'! Spoon. Hot cocoa.');
+ document.querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>{const v=list[+b.dataset.try],old=voice;voice=v;say('Hello '+(NAME||'friend')+'! I like popcorn and hot cocoa.');voice=old});
+ document.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{voice=list[+b.dataset.use];try{localStorage.setItem('envoice',voice.voiceURI)}catch(e){}say('Great choice!');voicePanel()});
+ $('#vdone').onclick=()=>{vPanelOpen=false;document.querySelectorAll('#nav button').forEach((x,i)=>x.setAttribute('aria-selected',i===0));learn()};
 }
 
 /* nav */
